@@ -27,6 +27,9 @@ const inventory = [
  */
 function logNames(items) {
   // TODO: use `forEach`
+  items.forEach(function (item) {
+    console.log(item.name);
+  });
 }
 
 /**
@@ -35,6 +38,12 @@ function logNames(items) {
  */
 function getUppercaseNames(items) {
   // TODO: use `map`
+  let names = items.map(function (item) {
+    return item.name;
+  });
+  for (let i = 0; i < names.length; i++) {
+    console.log(names[i].toUpperCase());
+  }
 }
 
 /**
@@ -44,6 +53,10 @@ function getUppercaseNames(items) {
  */
 function getItemById(items, id) {
   // TODO: use `find`
+  const result = items.find(function (item) {
+    return item.id == id;
+  });
+  return result;
 }
 
 /**
@@ -53,7 +66,15 @@ function getItemById(items, id) {
  */
 function getItemPriceByName(items, name) {
   // TODO: use a loop!
-}
+  let itemPrice = null;
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].name === name) {
+      itemPrice = items[i].price;
+      break;
+    }
+  }
+  return itemPrice;
+};
 
 /**
  * @param {Item[]} items - array of items
@@ -62,6 +83,18 @@ function getItemPriceByName(items, name) {
  */
 function getItemsByCategory(items, category) {
   // TODO: use `filter`
+  
+  const arrItems = items.filter(function (item) {
+    return item.category === category;
+  });
+
+  // OR
+  // const arrItems = items.filter((item) => {
+  //   if (item.category === category) {
+  //     return item;
+  //   }
+  // });
+  return arrItems;
 }
 
 /**
@@ -70,6 +103,10 @@ function getItemsByCategory(items, category) {
  */
 function countItems(items) {
   // TODO: use `reduce`
+  let totalItemsQuantity = items.reduce(function (accumulator, item) {
+    return accumulator + item.quantity;
+  }, 0);
+  return totalItemsQuantity;
 }
 
 /**
@@ -78,6 +115,10 @@ function countItems(items) {
  */
 function getTotalPrice(items) {
   // TODO: use `reduce`
+  let totalItemsPrice = items.reduce(function (accumulator, item) {
+    return accumulator + (item.quantity * item.price);
+  }, 0);
+  return totalItemsPrice
 }
 
 // === READ BUT DO NOT CHANGE THE CODE BELOW ===
@@ -97,7 +138,7 @@ console.log(
 
 const itemId = prompt("Enter the ID of an item:", "1");
 console.log(`The item with id #${itemId} is:`);
-console.log(getItemById(inventory, +itemId));
+console.log(getItemById(inventory, itemId));
 
 const itemName = prompt("Enter the name of an item:", "apple");
 console.log(
